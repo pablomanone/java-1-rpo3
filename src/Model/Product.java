@@ -47,6 +47,9 @@ public class Product {
 
     @Override
     public String toString() {
-        return name + " (Категория: " + category + ", Цена: " + price + " руб.) — " + description;
+        return String.format(
+                "%s — %.2f руб.\n    Описание: %s",
+                name, price, description
+        );
     }
 }
