@@ -4,30 +4,30 @@ import java.util.ArrayList;
 
 public class ProductModel {
 
-    private ArrayList<String> productList = new ArrayList<>();
+    private ArrayList<Product> productList = new ArrayList<>();
 
-    public void addProduct(String product) {
+    public void addProduct(Product product) {
         this.productList.add(product);
     }
 
-    public ArrayList<String> getProductList() {
+    public ArrayList<Product> getProductList() {
         return this.productList;
     }
 
-    public ArrayList<String> getProductListByName(String productName) {
-       ArrayList<String> filteredList = new ArrayList<>();
-       for(String product : this.productList) {
-           if(product.equals(productName)) {
-               filteredList.add(product);
-           }
-       }
-       return filteredList;
+    public ArrayList<Product> getProductListByName(String productName) {
+        ArrayList<Product> filteredList = new ArrayList<>();
+        for (Product product : this.productList) {
+            if (product.getName().equals(productName)) {
+                filteredList.add(product);
+            }
+        }
+        return filteredList;
     }
 
-    public ArrayList<String> getProductListByCategory(String categoryName) {
-        ArrayList<String> filteredList = new ArrayList<>();
-        for(String product : this.productList) {
-            if(product.equals(categoryName)) {
+    public ArrayList<Product> getProductListByCategory(String categoryName) {
+        ArrayList<Product> filteredList = new ArrayList<>();
+        for (Product product : this.productList) {
+            if (product.getCategory().equals(categoryName)) {
                 filteredList.add(product);
             }
         }

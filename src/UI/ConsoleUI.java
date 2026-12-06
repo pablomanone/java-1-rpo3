@@ -1,5 +1,6 @@
 package UI;
 
+import Model.Product;
 import Model.ProductModel;
 
 import java.util.InputMismatchException;
@@ -41,11 +42,11 @@ public class ConsoleUI {
 
     public void handleUserInput(int command) {
         if(command == 1) {
-            if(this.model.getProductList().size() == 0) {
+            if(this.model.getProductList().isEmpty()) {
                 System.out.println("Товары отсутствуют");
             } else {
                 System.out.println("Вот полный список товаров:");
-                for (String product : this.model.getProductList()) {
+                for (Product product : this.model.getProductList()) {
                     System.out.println("  - " + product);
                 }
             }
@@ -55,11 +56,11 @@ public class ConsoleUI {
         if(command == 2) {
             System.out.println("Введите название товара: ");
             String userInput = this.input.next();
-            if(this.model.getProductListByName(userInput).size() == 0) {
+            if(this.model.getProductListByName(userInput).isEmpty()) {
                 System.out.println("Товары по запросу '" + userInput + "' отсутсвуют" );
             } else {
                 System.out.println("Вот все товары по запросу '" + userInput + "'");
-                for (String product : this.model.getProductListByName(userInput)) {
+                for (Product product : this.model.getProductListByName(userInput)) {
                     System.out.println("  - " + product);
                 }
             }
@@ -69,11 +70,11 @@ public class ConsoleUI {
         if (command == 3) {
             System.out.println("Введите категорию: ");
             String userInput = this.input.next();
-            if(this.model.getProductListByCategory(userInput).size() == 0) {
+            if(this.model.getProductListByCategory(userInput).isEmpty()) {
                 System.out.println("Товары по запросу '" + userInput + "' отсутсвуют" );
             } else {
                 System.out.println("Вот все товары по категории '" + userInput + "'");
-                for (String product : this.model.getProductListByCategory(userInput)) {
+                for (Product product : this.model.getProductListByCategory(userInput)) {
                     System.out.println("  - " + product);
                 }
             }
